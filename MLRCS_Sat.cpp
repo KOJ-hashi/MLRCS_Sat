@@ -5,8 +5,8 @@
 #include <cstdarg>
 
 
-SatLANChannel::SatLANChannel(CAN& can, uint16_t can_id)
-    : can(can), can_id(can_id) {}
+SatLANChannel::SatLANChannel(CAN& can, uint16_t can_id,uint8_t channel)
+    : can(can), can_id(can_id),channel(channel) {}
 
 size_t SatLANChannel::write(
     const uint8_t* data,
@@ -18,7 +18,9 @@ size_t SatLANChannel::write(
     CANMessage msg(
         can_id,
         reinterpret_cast<const char*>(data),
-        static_cast<char>(length)
+        length,
+        CANData,
+        CANStandard
     );
     if(can.write(msg) != 1){
         return 0;
@@ -46,5 +48,5 @@ size_t SatLANChannel::write(const char* format,...){
     );
 }
 
-Satellite::Satellite(CAN& can, uint16_t can_id)
-    :lan(can,can_id){}
+Satellite::Satellite(CAN& can, uint16_t can_id,uint8_t channel)
+    :lan(can,can_id,channel){}
