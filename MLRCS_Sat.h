@@ -14,9 +14,24 @@ class SatLANChannel{
     size_t write(const char* format,...);
 
     private:
+    struct CANPacket{
+        uint16_t id;
+        uint8_t length;
+        uint8_t data[8];
+    };
+
+    static constexpr uint32_t QUEUE_SIZE = 16;
+
     CAN& can;
     uint16_t can_id;
     uint8_t channel;
+
+    MemoryPool<CANPacket,QUEUE_SIZE> tx_pool;
+    Queue<CANPacket,QUEUE_SIZE>tx_queue;
+
+    //CAN送信用thread
+    Thread tx_thread;
+    void tx_worker();
 };
 
 class Satellite{
