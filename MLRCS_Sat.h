@@ -8,7 +8,7 @@
 
 class SatLANChannel{
     public:
-    SatLANChannel(CAN& can,uint16_t can_id);
+    SatLANChannel(CAN& can,uint16_t can_id,uint8_t channel);
 
     size_t write(const uint8_t* data, size_t length);
     size_t write(const char* format,...);
@@ -16,11 +16,12 @@ class SatLANChannel{
     private:
     CAN& can;
     uint16_t can_id;
+    uint8_t channel;
 };
 
 class Satellite{
     public:
-    Satellite(CAN& can,uint16_t can_id);
+    Satellite(CAN& can,uint16_t can_id,uint8_t channel);
     SatLANChannel lan;
 };
 
